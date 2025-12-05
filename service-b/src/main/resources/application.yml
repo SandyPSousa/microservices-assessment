@@ -1,0 +1,10 @@
+server:
+  port: 8080
+
+spring:
+  main:
+    web-application-type: reactive
+
+service:
+  a:
+    url: ${SERVICE_A_URL:http://service-a:8080}

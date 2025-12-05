@@ -1,0 +1,77 @@
+#apiVersion: apps/v1
+#kind: Deployment
+#metadata:
+#  name: service-a
+#  namespace: ms-assessment
+#spec:
+#  selector:
+#    matchLabels:
+#      app: service-a
+#  template:
+#    metadata:
+#      labels:
+#        app: service-a
+#    spec:
+#      containers:
+#        - name: service-a
+#          image: service-a:1.0
+#          env:
+#            - name: SPRING_DATASOURCE_URL
+#              value: jdbc:postgresql://postgres:5432/mydb
+#            - name: SPRING_DATASOURCE_USERNAME
+#              valueFrom:
+#                secretKeyRef:
+#                  name: postgres-secret
+#                  key: POSTGRES_USER
+#            - name: SPRING_DATASOURCE_PASSWORD
+#              valueFrom:
+#                secretKeyRef:
+#                  name: postgres-secret
+#                  key: POSTGRES_PASSWORD
+#          ports:
+#            - containerPort: 8080
+#          readinessProbe:
+#            httpGet:
+#              path: /actuator/health
+#              port: 8080
+#            initialDelaySeconds: 5
+#            periodSeconds: 5
+#          livenessProbe:
+#            httpGet:
+#              path: /actuator/health
+#              port: 8080
+#            initialDelaySeconds: 15
+#            periodSeconds: 20
+
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: service-a
+  namespace: ms-assessment
+spec:
+  selector:
+    matchLabels:
+      app: service-a
+  template:
+    metadata:
+      labels:
+        app: service-a
+    spec:
+      containers:
+        - name: service-a
+          image: service-a:1.0
+          env:
+            - name: SPRING_DATASOURCE_URL
+              value: jdbc:postgresql://postgres:5432/mydb
+            - name: SPRING_DATASOURCE_USERNAME
+              valueFrom:
+                secretKeyRef:
+                  name: postgres-secret
+                  key: POSTGRES_USER
+            - name: SPRING_DATASOURCE_PASSWORD
+              valueFrom:
+                secretKeyRef:
+                  name: postgres-secret
+                  key: POSTGRES_PASSWORD
+          ports:
+            - containerPort: 8080
